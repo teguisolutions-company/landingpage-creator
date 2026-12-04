@@ -1,0 +1,19 @@
+{
+  "name": "landingpage-creator",
+  "version": "1.0.0",
+  "description": "Criador de landing pages para o Claude Code: animações, mockups em código, rolagem vertical ou horizontal.",
+  "author": {
+    "name": "Tegui Solutions",
+    "url": "https://github.com/teguisolutions-company"
+  },
+  "homepage": "https://github.com/teguisolutions-company/landingpage-creator",
+  "repository": "https://github.com/teguisolutions-company/landingpage-creator",
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "animation",
+    "mockup",
+    "css",
+    "claude-code"
+  ]
+}

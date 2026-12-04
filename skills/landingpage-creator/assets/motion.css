@@ -1,0 +1,160 @@
+/* motion.css — repertório de movimento para landing pages. Prefixo mk-. Anda junto com motion.js.
+   Regra de ouro: os estados "escondido" só valem com .mk-ready (posta pelo JS). Sem JavaScript, ou com
+   "reduzir movimento", a página aparece inteira e parada.
+   Troque as variáveis --mk-* pela identidade do projeto; não copie as cores do exemplo. */
+
+:root {
+  --mk-ease: cubic-bezier(.2,.8,.2,1);        /* saída suave: quase tudo usa esta */
+  --mk-spring: cubic-bezier(.3,1.35,.5,1);    /* com um pequeno "quique": botões, selos, marcadores */
+  --mk-accent: #4f6bff;
+  --mk-surface: #ffffff;
+  --mk-line: rgba(0,0,0,.1);
+}
+
+/* ═════ 1. Entrada do topo (CSS puro, roda sozinha) ═════ */
+@keyframes mk-fade-up { from { opacity: 0; transform: translateY(26px); } }
+@keyframes mk-word { to { transform: none; } }
+@keyframes mk-pop3d { from { opacity: 0; transform: translateY(70px) rotateX(24deg) scale(.9); } }
+@keyframes mk-grow-x { from { transform: scaleX(0); } }
+@keyframes mk-float { 50% { translate: 0 -10px; } }
+@keyframes mk-ring { 0% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.14, 1.55); } }
+@keyframes mk-breathe { 50% { scale: 1.1; opacity: .8; } }
+@keyframes mk-nudge { 50% { translate: 6px 0; } }
+
+/* texto só para leitor de tela */
+.mk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* textos em sequência: style="--ld:650ms" */
+.mk-in { animation: mk-fade-up .9s var(--mk-ease) var(--ld, 0ms) both; }
+
+/* título que sobe palavra por palavra de dentro de uma máscara (o motion.js monta os <span> em [data-words]) */
+.mk-wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+.mk-w { display: inline-block; transform: translateY(118%); animation: mk-word 1s var(--mk-ease) calc(var(--i) * 80ms + 250ms) forwards; }
+
+/* peça do topo: entra girando em 3D e depois flutua. O pai precisa de perspective. style="--pd:550ms" */
+.mk-perspective { perspective: 1400px; }
+.mk-pop3d { animation: mk-pop3d 1.2s var(--mk-ease) var(--pd, 0ms) both, mk-float 7s ease-in-out 2.4s infinite; }
+
+.mk-float { animation: mk-float 8s ease-in-out infinite; }      /* use animation-delay negativo para dessincronizar vizinhos */
+.mk-grow-x { transform-origin: left; animation: mk-grow-x 1.2s var(--mk-ease) var(--ld, 0ms) both; }   /* barras e gráficos */
+
+/* anel pulsando em volta do botão principal (um por tela, no máximo) */
+.mk-ring { position: relative; }
+.mk-ring::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 2px solid var(--mk-accent); opacity: 0; pointer-events: none; animation: mk-ring 2.8s ease-out 2s infinite; }
+
+/* luz de fundo: só degradê, sem blur (blur em coisa grande trava) */
+.mk-glow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--mk-accent) 20%, transparent), transparent 70%); }
+.mk-breathe { animation: mk-breathe 8s ease-in-out infinite; }
+
+/* barra de progresso da página */
+.mk-progress { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 3px; background: var(--mk-accent); transform-origin: left; transform: scaleX(0); }
+
+/* ═════ 2. Entrada ao aparecer na tela: data-reveal="up|left|zoom|pop", style="--d:160ms" ═════ */
+.mk-ready [data-reveal] { transition: opacity .8s var(--mk-ease) var(--d, 0ms), transform .9s var(--mk-ease) var(--d, 0ms), translate .3s var(--mk-ease), border-color .2s ease; }
+.mk-ready [data-reveal]:not(.in) { opacity: 0; transform: translateY(36px) scale(.97); }
+.mk-ready [data-reveal="left"]:not(.in) { transform: translateX(-30px); }
+.mk-ready [data-reveal="zoom"]:not(.in) { transform: translateY(48px) scale(.94); }
+.mk-ready [data-reveal="pop"] { transition-timing-function: var(--mk-spring); }
+.mk-ready [data-reveal="pop"]:not(.in) { transform: translateY(20px) scale(.6); }
+/* no modo horizontal, os blocos chegam pela direita */
+.mk-h.mk-ready [data-reveal]:not(.in) { transform: translateX(80px) scale(.96); }
+
+/* ═════ 3. Ligado à rolagem: [data-progress] recebe --p de 0 a 1 ═════ */
+
+/* frase que se acende palavra por palavra: <p class="mk-scrub" data-progress data-words="plain"> */
+.mk-ready .mk-scrub span { opacity: clamp(.16, calc(var(--p, 1) * (var(--n) + 3) - var(--i)), 1); }
+
+/* cartões que sobem um depois do outro: pai com data-progress, filhos .mk-rise com style="--i:0,1,2" */
+.mk-ready .mk-rise { --q: clamp(0, calc(var(--p, 1) * 2.6 - var(--i, 0) * .3), 1); opacity: var(--q); translate: 0 calc((1 - var(--q)) * 120px); }
+
+/* linha que se desenha (linha do tempo, passos) */
+.mk-ready .mk-draw-line { transform-origin: left; transform: scaleX(clamp(0, calc(var(--p, 1) * 1.7 - .25), 1)); }
+
+/* o topo se afasta quando a pessoa começa a rolar: [data-hero] recebe --hp de 0 a 1 */
+.mk-recede { transform: translateY(calc(var(--hp, 0) * -50px)); opacity: calc(1 - var(--hp, 0) * 1.2); }
+.mk-tilt-away { transform-origin: 50% 100%; transform: rotateX(calc(var(--hp, 0) * 16deg)) translateY(calc(var(--hp, 0) * -80px)) scale(calc(1 - var(--hp, 0) * .1)); opacity: calc(1 - var(--hp, 0) * .95); }
+
+/* ═════ 4. Detalhes ═════ */
+
+/* ícone de "ok" que se desenha quando o item aparece: <li data-reveal="left" class="mk-check"><svg><path .../></svg> */
+.mk-ready .mk-check svg path { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .8s var(--mk-ease) calc(var(--d, 0ms) + 400ms); }
+.mk-ready .mk-check.in svg path { stroke-dashoffset: 0; }
+
+/* perguntas frequentes com <details>: abre e fecha suave, sem JavaScript (onde o navegador suporta) */
+.mk-acc { interpolate-size: allow-keywords; }
+.mk-acc::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--mk-ease), content-visibility .4s allow-discrete; }
+.mk-acc[open]::details-content { block-size: auto; }
+.mk-acc summary { cursor: pointer; list-style: none; }
+.mk-acc summary::-webkit-details-marker { display: none; }
+.mk-acc summary svg { transition: transform .35s var(--mk-spring); }
+.mk-acc[open] summary svg { transform: rotate(90deg); }
+
+/* seletor de duas opções com marcador que desliza (mensal/anual). data-on="0|1" */
+.mk-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--mk-line); }
+.mk-switch > i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--mk-accent); transition: transform .4s var(--mk-spring); }
+.mk-switch[data-on="1"] > i { transform: translateX(100%); }
+.mk-switch > button { position: relative; z-index: 1; border: 0; background: none; font: inherit; padding: 10px 24px; cursor: pointer; color: inherit; transition: color .25s; }
+.mk-switch > button.on { color: #fff; }
+/* valor que "vira" ao trocar: recrie o elemento (key no React) para a animação rodar de novo */
+@keyframes mk-flip { from { opacity: 0; transform: translateY(10px); } }
+.mk-flip { display: inline-block; animation: mk-flip .45s var(--mk-spring); }
+
+/* ═════ 5. Ao passar o mouse (sempre dentro de hover: hover) ═════
+   Use `translate`/`scale` no hover e deixe `transform` para a entrada: assim um não apaga o outro. */
+
+/* o selo redondo cresce e preenche o cartão inteiro */
+.mk-flood { position: relative; overflow: hidden; --x: 40px; --y: 40px; }
+.mk-flood > * { position: relative; z-index: 1; transition: color .3s ease .08s; }
+.mk-flood::before { content: ""; position: absolute; left: var(--x); top: var(--y); width: 34px; height: 34px; border-radius: 50%; translate: -50% -50%; background: var(--mk-accent); pointer-events: none; transition: scale .75s cubic-bezier(.6,.1,.25,1); }
+
+/* cartão frente/verso sem virar em 3D: a frente sobe e some, o exemplo entra por baixo. <div class="mk-swap"><div>frente</div><div>exemplo</div></div> */
+.mk-swap { display: grid; overflow: hidden; }
+.mk-swap > div { grid-area: 1 / 1; transition: opacity .4s ease, translate .6s var(--mk-ease); }
+.mk-swap > div:last-child { opacity: 0; translate: 0 46px; pointer-events: none; }
+
+@media (hover: hover) {
+  .mk-lift { transition: translate .3s var(--mk-ease), border-color .2s ease; }
+  .mk-lift:hover { translate: 0 -6px; border-color: var(--mk-accent); }
+  .mk-flood:hover, .mk-flood:focus-within { color: #fff; }
+  .mk-flood:hover::before, .mk-flood:focus-within::before { scale: 30; }
+  .mk-swap:hover > div:first-child, .mk-swap:focus-visible > div:first-child { opacity: 0; translate: 0 -34px; }
+  .mk-swap:hover > div:last-child, .mk-swap:focus-visible > div:last-child { opacity: 1; translate: 0 0; }
+}
+/* no toque não há mouse: o exemplo aparece logo abaixo da frente */
+@media (hover: none) { .mk-swap > div { grid-area: auto; } .mk-swap > div:last-child { opacity: 1; translate: none; } }
+
+/* ═════ 6. Sair da página (antes de ir para cadastro/entrar) ═════ */
+.mk-leaving { opacity: 0; transition: opacity .28s ease-in; pointer-events: none; }
+
+/* ═════ 7. Modo horizontal (desktop): a rolagem vertical move a página para o lado ═════
+   Estrutura: <main data-horizontal> <div class="mk-stick"> <div class="mk-track"> <section class="mk-panel">…  */
+.mk-h, html:has(.mk-h) { overflow-x: clip; }                    /* clip, nunca hidden: hidden quebra o position: sticky */
+.mk-h .mk-stick { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.mk-h .mk-track { display: flex; height: 100%; width: max-content; transform-origin: 0 50%; will-change: transform; }
+.mk-h .mk-panel { flex: none; height: 100%; box-sizing: border-box; display: flex; align-items: center; }
+html:has(.mk-h) { scrollbar-width: none; overscroll-behavior-x: none; }
+
+/* ═════ 8. Estruturas para rolagem vertical ═════ */
+
+/* cartões que empilham: filhos com style="--i:0,1,2" e fundo sólido */
+.mk-stack { display: grid; gap: 12vh; }
+.mk-stack > * { position: sticky; top: calc(var(--top, 80px) + var(--i, 0) * var(--step, 18px)); }
+
+/* tela presa que troca de estado. Sem JavaScript as camadas aparecem em lista; data-active liga o modo preso. */
+.mk-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.mk-split-visual { display: grid; gap: 24px; }
+.mk-split-visual[data-active] { position: sticky; top: 0; height: 100vh; height: 100dvh; align-content: center; }
+.mk-split-visual[data-active] > * { grid-area: 1 / 1; margin: 0; opacity: 0; translate: 0 28px; transition: opacity .45s ease, translate .6s var(--mk-ease); }
+.mk-split-visual[data-active="0"] > :nth-child(1), .mk-split-visual[data-active="1"] > :nth-child(2), .mk-split-visual[data-active="2"] > :nth-child(3),
+.mk-split-visual[data-active="3"] > :nth-child(4), .mk-split-visual[data-active="4"] > :nth-child(5), .mk-split-visual[data-active="5"] > :nth-child(6) { opacity: 1; translate: 0 0; }
+@media (max-width: 800px) {
+  .mk-split { display: block; }                                   /* em grade de uma coluna o sticky não gruda */
+  .mk-split-visual[data-active] { z-index: 2; height: 40vh; height: 40dvh; background: var(--mk-surface); }
+}
+
+/* ═════ 9. Reduzir movimento: tudo parado e visível ═════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .mk-w { transform: none; }
+  .mk-recede, .mk-tilt-away { transform: none; opacity: 1; }
+}

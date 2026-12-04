@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolagem horizontal — landingpage-creator</title>
+<link rel="stylesheet" href="../assets/motion.css">
+<style>
+  /* estilo só desta demonstração */
+  body { margin: 0; font-family: system-ui, sans-serif; background: #14151a; color: #f2f2ee; --mk-accent: #ff7a45; }
+  .mk-panel { padding: 96px 24px; box-sizing: border-box; }
+  .mk-h .mk-panel { width: 80vw; padding: 0 5vw 0 140px; gap: 48px; }
+  h2 { font-size: clamp(40px, 6vw, 84px); letter-spacing: -.04em; margin: 0; }
+  .box { background: #1f2128; border: 1px solid #333; border-radius: 20px; padding: 32px; min-width: 220px; }
+  .glow { position: fixed; width: 60vw; aspect-ratio: 1; left: -10vw; top: -20vw; z-index: -1; }
+  /* menu flutuante com marcador que desliza */
+  nav { --s: 44px; position: fixed; z-index: 50; top: 12px; left: 50%; translate: -50% 0; display: flex; padding: 6px; border-radius: 999px; background: #1f2128cc; border: 1px solid #333; backdrop-filter: blur(14px); }
+  nav i { position: absolute; left: 6px; top: 6px; width: var(--s); height: var(--s); border-radius: 999px; background: var(--mk-accent); transform: translateX(calc(var(--i, 0) * var(--s))); transition: transform .55s var(--mk-spring); }
+  nav a { position: relative; width: var(--s); height: var(--s); display: grid; place-items: center; color: inherit; text-decoration: none; }
+  nav a.on { color: #14151a; }
+</style>
+</head>
+<body>
+<div class="mk-progress"></div>
+<div class="glow mk-glow" data-parallax="0.12"></div>
+<nav data-spy="#um,#dois,#tres,#quatro" aria-label="Seções">
+  <i aria-hidden="true"></i>
+  <a href="#um" aria-label="Início">1</a><a href="#dois" aria-label="Frase">2</a><a href="#tres" aria-label="Passos">3</a><a href="#quatro" aria-label="Fim">4</a>
+</nav>
+
+<main data-horizontal="(min-width: 1000px) and (min-height: 640px) and (pointer: fine)">
+  <div class="mk-stick"><div class="mk-track">
+    <section class="mk-panel" id="um" data-hero><div class="mk-recede"><h2 data-words>Role para baixo e ande para o lado</h2><p class="mk-in" style="--ld:700ms"><a href="vitrine.html" data-leave style="color:var(--mk-accent)">Voltar à vitrine</a></p></div></section>
+    <section class="mk-panel" id="dois"><h2 class="mk-scrub" data-progress data-words="plain" style="max-width:14ch">A frase acende conforme a tela passa</h2></section>
+    <section class="mk-panel" id="tres" data-progress>
+      <div class="box mk-rise" style="--i:0">Um</div><div class="box mk-rise" style="--i:1">Dois</div><div class="box mk-rise" style="--i:2">Três</div>
+    </section>
+    <section class="mk-panel" id="quatro"><h2 data-reveal="zoom">Fim da linha</h2><div class="box" data-reveal="pop" style="--d:200ms">Entrando pela direita</div></section>
+  </div></div>
+</main>
+
+<script src="../assets/motion.js"></script>
+<script>MotionKit.init(document.body);</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio — compare estilos e layouts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&family=Bricolage+Grotesque:wght@800&family=Cormorant+Garamond:wght@500&family=DM+Serif+Display&family=Fraunces:wght@500&family=IBM+Plex+Mono:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Karla:wght@400;700&family=Nunito:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&family=Source+Sans+3:wght@400;600&family=Space+Grotesk:wght@600&family=Syne:wght@800&family=Work+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/motion.css">
+<link rel="stylesheet" href="../assets/devices.css">
+<link rel="stylesheet" href="../assets/temas.css">
+<style>
+  body { margin: 0; min-height: 100vh; overflow-x: clip; line-height: 1.55; }
+  /* barra do estúdio: neutra de propósito, não faz parte da proposta */
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; background: #17181b; color: #fff; font: 13px system-ui, sans-serif; }
+  .bar label { display: flex; gap: 6px; align-items: center; }
+  .bar select, .bar button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #555; background: #25272b; color: #fff; }
+  .bar button { cursor: pointer; } .bar button.on { background: #fff; color: #000; }
+  .bar code { margin-left: auto; opacity: .75; }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
+  .brand { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 48px; }
+  .hero { display: grid; gap: 32px 48px; align-items: center; grid-template-columns: 1fr 1fr; grid-template-areas: "title visual" "copy visual"; }
+  .h-title { grid-area: title; align-self: end; } .h-copy { grid-area: copy; align-self: start; } .h-visual { grid-area: visual; }
+  .eyebrow { color: var(--t-muted); font-size: 14px; margin: 0 0 12px; }
+  h1 { margin: 0; font-family: var(--t-font-title); font-weight: var(--t-title-weight); letter-spacing: var(--t-title-spacing); text-transform: var(--t-title-case); font-size: clamp(36px, 5.2vw, 66px); line-height: 1.06; overflow-wrap: break-word; }
+  .lead { color: var(--t-muted); font-size: 18px; margin: 0 0 24px; max-width: 46ch; }
+  .ctas, .form { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn, .form input { font: inherit; font-weight: 600; padding: 14px 24px; border-radius: var(--t-radius); border: var(--t-border) solid var(--t-line); }
+  .btn { background: var(--t-accent); border-color: var(--t-accent); color: var(--t-on-accent); cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--t-ink); border-color: var(--t-line); }
+  .form { display: none; } .form input { flex: 1 1 200px; min-width: 0; background: var(--t-surface); color: var(--t-ink); font-weight: 400; }
+  .note { color: var(--t-muted); font-size: 13px; margin: 14px 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+  .card { background: var(--t-surface); border: var(--t-border) solid var(--t-line); border-radius: var(--t-radius); box-shadow: var(--t-shadow); padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-family: var(--t-font-title); font-weight: var(--t-title-weight); font-size: 22px; }
+  .card p { margin: 0; color: var(--t-muted); font-size: 15px; }
+  .mk-window { border-radius: var(--t-radius); border-width: var(--t-border); box-shadow: var(--t-shadow); color: var(--t-ink); }
+  .ui { padding: 2.4em; display: grid; gap: 1.4em; font-size: 1.1em; }
+  .ui .row { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px solid var(--t-line); padding-bottom: .8em; }
+  .ui .bars { display: flex; align-items: end; gap: 1em; height: 9em; } .ui .bars i { flex: 1; background: var(--t-accent); border-radius: min(var(--t-radius), 8px) min(var(--t-radius), 8px) 0 0; }
+
+  /* ───── layouts ───── */
+  [data-layout="centro"] .hero { grid-template-columns: 1fr; grid-template-areas: "title" "copy" "visual"; text-align: center; justify-items: center; }
+  [data-layout="centro"] .lead { margin-inline: auto; } [data-layout="centro"] .ctas { justify-content: center; }
+  [data-layout="centro"] .h-visual { width: 100%; --max: 820px; }
+
+  [data-layout="gigante"] .hero { grid-template-columns: 1fr; grid-template-areas: "title" "copy"; }
+  [data-layout="gigante"] .h-visual { display: none; }
+  [data-layout="gigante"] h1 { font-size: clamp(42px, min(9vw, 13vh), 138px); line-height: .98; }
+
+  [data-layout="bento"] .hero { gap: 16px; grid-template-columns: 1.2fr 1fr; grid-template-areas: "title visual" "copy visual"; align-items: stretch; }
+  [data-layout="bento"] .h-title, [data-layout="bento"] .h-copy, [data-layout="bento"] .h-visual-box { background: var(--t-surface); border: var(--t-border) solid var(--t-line); border-radius: var(--t-radius); padding: 32px; align-self: stretch; }
+  [data-layout="bento"] h1 { font-size: clamp(32px, 4vw, 52px); }
+  [data-layout="bento"] .h-visual-box { display: grid; align-items: center; height: 100%; box-sizing: border-box; padding: 20px; }
+  [data-layout="bento"] .cards { margin-top: 16px; }
+
+  [data-layout="editorial"] .hero { grid-template-columns: 5fr 7fr; grid-template-areas: "title title" "copy visual"; align-items: start; }
+  [data-layout="editorial"] .h-title { border-bottom: var(--t-border) solid var(--t-line); padding-bottom: 28px; }
+  [data-layout="editorial"] h1 { font-size: clamp(40px, 7.4vw, 100px); max-width: 14ch; }
+
+  [data-layout="formulario"] .form { display: flex; } [data-layout="formulario"] .ctas { display: none; }
+
+  @media (max-width: 820px) {
+    .page { padding: 24px 18px 60px; }
+    [data-layout] .hero { grid-template-columns: 1fr; grid-template-areas: "title" "copy" "visual"; }
+    [data-layout="gigante"] .hero { grid-template-areas: "title" "copy"; }
+    .cards { grid-template-columns: 1fr; }
+    .bar code { margin-left: 0; }
+  }
+</style>
+</head>
+<body data-tema="calmo" data-layout="dividido">
+
+<div class="bar">
+  <span id="propostas"></span>
+  <label>Estilo <select id="tema"></select></label>
+  <label>Layout <select id="layout"></select></label>
+  <code id="escolha" aria-live="polite"></code>
+</div>
+
+<main class="page">
+  <div class="brand"><span data-t="marca"></span><span data-t="menu"></span></div>
+  <section class="hero">
+    <div class="h-title"><p class="eyebrow" data-t="selo"></p><h1 data-t="titulo"></h1></div>
+    <div class="h-copy">
+      <p class="lead" data-t="apoio"></p>
+      <div class="ctas"><button class="btn" type="button" data-t="acao"></button><button class="btn ghost" type="button" data-t="acao2"></button></div>
+      <form class="form" onsubmit="return false"><input type="email" placeholder="seu e-mail" aria-label="Seu e-mail"><button class="btn" type="button" data-t="acao"></button></form>
+      <p class="note" data-t="nota"></p>
+    </div>
+    <div class="h-visual">
+      <div class="h-visual-box">
+        <div class="mk-stage" style="--ratio: 4 / 3; --max: 820px" role="img" aria-label="Janela de exemplo do produto">
+          <div class="mk-stage-in" aria-hidden="true">
+            <div class="mk-window"><div class="mk-window-bar"><i></i><i></i><i></i></div>
+              <div class="ui"><div class="row"><b data-t="painel"></b><span>exemplo</span></div><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i></div><div class="row"><span>Item de exemplo</span><span>72%</span></div><div class="row"><span>Outro exemplo</span><span>28%</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cards" id="cards"></section>
+</main>
+
+<script src="conteudo.js"></script>
+<script>
+/* ═══ daqui para baixo é o funcionamento do estúdio ═══ */
+const TEMAS = ["calmo", "editorial", "tecnico", "energia", "artesanal", "luxo", "divertido", "brutal"];
+const LAYOUTS = ["dividido", "centro", "gigante", "bento", "editorial", "formulario"];
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = CONTEUDO[el.dataset.t]; });
+CONTEUDO.cards.forEach(([titulo, texto]) => {
+  const c = document.createElement("article"); c.className = "card";
+  c.append(Object.assign(document.createElement("h3"), { textContent: titulo }), Object.assign(document.createElement("p"), { textContent: texto }));
+  $("cards").append(c);
+});
+TEMAS.forEach((t) => $("tema").add(new Option(t)));
+LAYOUTS.forEach((l) => $("layout").add(new Option(l)));
+const botoes = PROPOSTAS.map((p) => {
+  const b = Object.assign(document.createElement("button"), { type: "button", textContent: p.nome });
+  b.onclick = () => mostrar(p.tema, p.layout);
+  $("propostas").append(b, " ");
+  return b;
+});
+function mostrar(tema, layout) {
+  tema = TEMAS.includes(tema) ? tema : TEMAS[0];
+  layout = LAYOUTS.includes(layout) ? layout : LAYOUTS[0];
+  document.body.dataset.tema = tema; document.body.dataset.layout = layout;
+  $("tema").value = tema; $("layout").value = layout;
+  $("escolha").textContent = `estilo ${tema} + layout ${layout}`;
+  botoes.forEach((b, i) => b.classList.toggle("on", PROPOSTAS[i].tema === tema && PROPOSTAS[i].layout === layout));
+  history.replaceState(null, "", `#${tema}/${layout}`);
+}
+$("tema").onchange = $("layout").onchange = () => mostrar($("tema").value, $("layout").value);
+const [t0, l0] = location.hash.slice(1).split("/");
+mostrar(t0 || PROPOSTAS[0].tema, l0 || PROPOSTAS[0].layout);
+addEventListener("hashchange", () => mostrar(...location.hash.slice(1).split("/")));
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolagem vertical — landingpage-creator</title>
+<link rel="stylesheet" href="../assets/motion.css">
+<style>
+  /* estilo só desta demonstração; não é um modelo de landing */
+  body { margin: 0; font-family: Georgia, serif; background: #eef1ec; color: #17211b; overflow-x: clip; --mk-accent: #1f6f50; --mk-surface: #eef1ec; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { min-height: 90vh; display: grid; align-content: center; }
+  h1 { font-size: clamp(40px, 8vw, 92px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 24px; font-weight: 400; }
+  h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 400; margin: 0 0 12px; }
+  p { font-family: system-ui, sans-serif; line-height: 1.6; }
+  .mk-stack { padding: 10vh 0; }
+  .mk-stack article { background: #fff; border: 1px solid var(--mk-line); border-radius: 6px; padding: 40px; min-height: 260px; box-sizing: border-box; box-shadow: 0 -12px 30px -22px rgba(0,0,0,.4); }
+  .mk-split-visual figure { height: min(320px, 36vh); border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 64px; background: var(--mk-accent); }
+  .mk-split section { min-height: 75vh; display: grid; align-content: center; }
+  footer { min-height: 60vh; display: grid; align-content: center; justify-items: start; }
+</style>
+</head>
+<body>
+<div class="mk-progress"></div>
+<div class="wrap">
+  <header data-hero>
+    <div class="mk-recede">
+      <h1 data-words>Rolagem normal, para baixo, sem surpresa</h1>
+      <p class="mk-in" style="--ld:700ms">Cartões que empilham e uma tela presa que muda junto com o texto.</p>
+    </div>
+  </header>
+
+  <div class="mk-stack">
+    <article style="--i:0"><h2>Primeiro cartão</h2><p>Gruda no alto enquanto o próximo chega.</p></article>
+    <article style="--i:1"><h2>Segundo cartão</h2><p>Para um pouco abaixo, deixando a borda do anterior à vista.</p></article>
+    <article style="--i:2"><h2>Terceiro cartão</h2><p>Fecha a pilha, só com CSS.</p></article>
+  </div>
+
+  <div class="mk-split">
+    <div class="mk-split-visual" data-spy="#a,#b,#c"><figure>1</figure><figure>2</figure><figure>3</figure></div>
+    <div>
+      <section id="a"><h2>Estado um</h2><p>A figura presa mostra o número 1.</p></section>
+      <section id="b"><h2>Estado dois</h2><p>Ao chegar aqui, ela troca para o 2.</p></section>
+      <section id="c"><h2>Estado três</h2><p>No seu produto, são telas do app.</p></section>
+    </div>
+  </div>
+
+  <footer>
+    <h2 data-reveal="up">Fim da página</h2>
+    <p data-reveal="up" style="--d:120ms"><a href="vitrine.html" data-leave style="color:var(--mk-accent)">Ver todos os efeitos</a></p>
+  </footer>
+</div>
+<script src="../assets/motion.js"></script>
+<script>MotionKit.init(document.body);</script>
+</body>
+</html>

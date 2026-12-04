@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine de efeitos — landingpage-creator</title>
+<link rel="stylesheet" href="../assets/motion.css">
+<link rel="stylesheet" href="../assets/devices.css">
+<style>
+  /* estilo só desta vitrine; não é um modelo de landing */
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f6f4ef; color: #1c1c1a; overflow-x: clip; }
+  section { max-width: 920px; margin: 0 auto; padding: 96px 24px; }
+  h1 { font-size: clamp(40px, 7vw, 72px); letter-spacing: -.04em; line-height: 1.05; margin: 12px 0; }
+  .hl { font-style: normal; color: var(--mk-accent); }
+  .seal { display: block; width: 34px; height: 34px; color: #fff; }
+  .label { font: 12px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b6b64; }
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 999px; background: var(--mk-accent); color: #fff; text-decoration: none; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 20px; }
+  .box { background: #fff; border: 1px solid var(--mk-line); border-radius: 20px; padding: 24px; }
+  .big { font-size: 56px; letter-spacing: -.04em; }
+  .scrub { font-size: clamp(28px, 5vw, 46px); line-height: 1.2; letter-spacing: -.03em; }
+  .line { height: 3px; background: var(--mk-accent); margin-bottom: 20px; }
+  .bars { display: flex; gap: 4px; height: 12px; } .bars i { flex: 1; background: var(--mk-accent); border-radius: 99px; }
+  ul { list-style: none; padding: 0; } li { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+  details { background: #fff; border: 1px solid var(--mk-line); border-radius: 14px; padding: 0 20px; margin-bottom: 8px; }
+  summary { padding: 18px 0; }
+  .stages { display: grid; gap: 56px; margin-top: 32px; }
+  .row { display: flex; justify-content: space-between; border-top: 1px solid var(--mk-line); padding: .6em 0; }
+</style>
+</head>
+<body>
+<div class="mk-progress"></div>
+
+<section data-hero>
+  <div class="mk-recede">
+    <span class="label mk-in" style="--ld:100ms">Entrada do topo</span>
+    <h1 data-words>Um título que sobe <em class="hl">palavra por palavra</em></h1>
+    <p class="mk-in" style="--ld:650ms">Textos em sequência, anel no botão, contador e peça em 3D.</p>
+    <p class="mk-in" style="--ld:800ms"><a class="btn mk-ring" href="horizontal.html" data-leave>Ver a rolagem horizontal</a></p>
+  </div>
+  <div class="mk-perspective">
+    <div class="mk-tilt-away">
+      <div class="box mk-pop3d" style="--pd:550ms">
+        <span class="label">Contador</span>
+        <div class="big" data-count="1250" data-decimals="2" data-prefix="R$ " data-delay="700">R$ 1.250,00</div>
+        <div class="bars"><i class="mk-grow-x" style="--ld:1000ms"></i><i class="mk-grow-x" style="--ld:1150ms"></i><i class="mk-grow-x" style="--ld:1300ms"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Frase que se acende com a rolagem</span>
+  <p class="scrub mk-scrub" data-progress data-words="plain">Role devagar e veja cada palavra acender conforme a página passa por aqui.</p>
+</section>
+
+<section data-progress>
+  <span class="label">Linha que se desenha e cartões em escada</span>
+  <div class="line mk-draw-line"></div>
+  <div class="grid">
+    <div class="box mk-rise" style="--i:0">Passo um</div>
+    <div class="box mk-rise" style="--i:1">Passo dois</div>
+    <div class="box mk-rise" style="--i:2">Passo três</div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Ao aparecer na tela: up, left, zoom, pop</span>
+  <div class="grid">
+    <div class="box" data-reveal="up">up</div>
+    <div class="box" data-reveal="left" style="--d:100ms">left</div>
+    <div class="box" data-reveal="zoom" style="--d:200ms">zoom</div>
+    <div class="box" data-reveal="pop" style="--d:300ms">pop</div>
+  </div>
+  <ul>
+    <li class="mk-check" data-reveal="left"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Check que se desenha</li>
+    <li class="mk-check" data-reveal="left" style="--d:140ms"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Um depois do outro</li>
+  </ul>
+</section>
+
+<section>
+  <span class="label">Passe o mouse</span>
+  <div class="grid">
+    <article class="box mk-flood" tabindex="0"><svg class="seal" viewBox="-5 -5 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><h3>Inundação</h3><p>O selo cresce e preenche o cartão.</p></article>
+    <article class="box mk-lift" tabindex="0"><h3>Levantar</h3><p>Sobe e ganha a cor na borda.</p></article>
+    <article class="box mk-swap" tabindex="0"><div><h3>Frente</h3><p>O que é.</p></div><div><h3>Exemplo</h3><p>Como fica na prática.</p></div></article>
+  </div>
+</section>
+
+<section>
+  <span class="label">Seletor que desliza e valor que vira</span><br><br>
+  <div class="mk-switch" data-on="0"><i></i><button type="button" class="on">Mensal</button><button type="button">Anual</button></div>
+  <div class="big"><span class="mk-flip" id="price">R$ 19</span></div>
+  <span class="label">Perguntas que abrem suaves</span>
+  <details class="mk-acc" name="faq"><summary>Funciona sem JavaScript?</summary><p>Sim: o abrir e fechar é do próprio navegador.</p></details>
+  <details class="mk-acc" name="faq"><summary>Só um fica aberto?</summary><p>Sim, por causa do atributo name.</p></details>
+</section>
+
+<section>
+  <span class="label">Mockups desenhados em código</span>
+  <div class="stages">
+    <div class="mk-stage" role="img" aria-label="Celular com um cartão solto ao lado">
+      <div class="mk-stage-in" aria-hidden="true">
+        <div class="mk-phone mk-float"><div class="mk-screen"><div class="mk-ui">
+          <div class="mk-status"><b>9:41</b><span class="mk-island"></span><span class="mk-batt"><i></i></span></div>
+          <div class="mk-body"><b style="font-size:1.7em">Agenda</b><div class="row"><span>Item exemplo</span><span>R$ 120,00</span></div><div class="row"><span>Outro exemplo</span><span>R$ 186,40</span></div><div class="row"><span>Mais um exemplo</span><span>R$ 54,90</span></div><div class="row"><span>Último exemplo</span><span>R$ 38,70</span></div></div>
+        </div></div></div>
+        <div class="mk-card mk-float" style="right:0; bottom:24%; animation-delay:-2.5s"><small>Vence em 2 dias</small><br><b>Item exemplo</b></div>
+        <div class="mk-card mk-float" style="left:0; bottom:4%; animation-delay:-5s"><small>Total</small><br><b style="font-size:1.8em">R$ 400,00</b></div>
+      </div>
+    </div>
+
+    <div class="mk-stage" style="--ratio: 660 / 440; --max: 660px" role="img" aria-label="Notebook e celular juntos">
+      <div class="mk-stage-in" aria-hidden="true">
+        <div class="mk-laptop"><div class="mk-lid"><div class="mk-screen"><div class="mk-ui" style="padding:2em 13em 2em 2em"><b style="font-size:2.4em">Painel</b><div class="row"><span>Linha de exemplo</span><span>72%</span></div><div class="row"><span>Linha de exemplo</span><span>20%</span></div></div></div></div><div class="mk-base"><i></i></div></div>
+        <div class="mk-phone mk-float" style="width:25%; left:auto; right:0; top:auto; bottom:0; z-index:2"><div class="mk-screen"><div class="mk-ui"><div class="mk-status"><b>9:41</b><span class="mk-island"></span><span class="mk-batt"><i></i></span></div><div class="mk-body"><b style="font-size:1.6em">Resumo</b><div class="row"><span>Meta</span><span>72%</span></div><div class="row"><span>Uso</span><span>20%</span></div></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="mk-stage" style="--ratio: 560 / 460; --max: 560px" role="img" aria-label="Um documento sendo lido e o resultado ao lado">
+      <div class="mk-stage-in" aria-hidden="true">
+        <div class="mk-paper"><b>LOJA EXEMPLO</b><div class="row"><span>Item A</span><span>28,90</span></div><div class="row"><span>Item B</span><span>21,50</span></div><i class="mk-barcode"></i><i class="mk-scan"></i></div>
+        <div class="mk-card mk-float" style="right:0; top:12%; width:50%"><b>Resultado</b><ol class="mk-timeline"><li>Item A reconhecido</li><li>Item B reconhecido</li><li>Pronto para revisar</li></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/motion.js"></script>
+<script>
+  MotionKit.init(document.body);
+  const sw = document.querySelector(".mk-switch");
+  sw.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+    sw.dataset.on = i;
+    sw.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    const old = document.getElementById("price"), el = old.cloneNode();   // recriar faz a animação rodar de novo
+    el.textContent = i ? "R$ 15" : "R$ 19";
+    old.replaceWith(el);
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* temas.css — oito pontos de partida (ver references/estilos.md). Use <body data-tema="calmo">.
+   Cores em hexadecimal para o scripts/contraste.py conseguir conferir. */
+
+[data-tema] {
+  --t-title-weight: 700; --t-title-spacing: -.035em; --t-title-case: none; --t-border: 1px; --t-shadow: 0 24px 48px -28px rgba(0,0,0,.28);
+  --mk-accent: var(--t-accent); --mk-surface: var(--t-surface); --mk-line: var(--t-line);
+  background: var(--t-bg); color: var(--t-ink); font-family: var(--t-font-body);
+}
+
+[data-tema="calmo"] {
+  --t-bg: #f3f8f7; --t-surface: #ffffff; --t-ink: #10272a; --t-muted: #4a6265; --t-accent: #0b6e69; --t-on-accent: #ffffff; --t-line: #d5e4e2;
+  --t-radius: 20px; --t-font-title: "Plus Jakarta Sans", system-ui, sans-serif; --t-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+[data-tema="editorial"] {
+  --t-bg: #f7f1e6; --t-surface: #fffaf1; --t-ink: #1f1a14; --t-muted: #5c5247; --t-accent: #a63a1f; --t-on-accent: #fff7ee; --t-line: #d9ccb8;
+  --t-radius: 2px; --t-font-title: "Fraunces", Georgia, serif; --t-font-body: "Source Sans 3", system-ui, sans-serif;
+  --t-title-weight: 500; --t-title-spacing: -.02em; --t-shadow: none;
+}
+[data-tema="tecnico"] {
+  --t-bg: #0b1220; --t-surface: #121c30; --t-ink: #e8eefc; --t-muted: #9fb0cc; --t-accent: #46d3e6; --t-on-accent: #04161b; --t-line: #24344f;
+  --t-radius: 6px; --t-font-title: "Space Grotesk", system-ui, sans-serif; --t-font-body: "IBM Plex Mono", ui-monospace, monospace;
+  --t-title-weight: 600;
+}
+[data-tema="energia"] {
+  --t-bg: #ff6b2c; --t-surface: #ffe7d6; --t-ink: #17100b; --t-muted: #32180a; --t-accent: #17100b; --t-on-accent: #ffffff; --t-line: #17100b;
+  --t-radius: 10px; --t-font-title: "Archivo Black", Impact, sans-serif; --t-font-body: "Archivo", system-ui, sans-serif;
+  --t-title-weight: 400; --t-title-case: uppercase; --t-title-spacing: -.02em; --t-shadow: none;
+}
+[data-tema="artesanal"] {
+  --t-bg: #efe7d8; --t-surface: #f9f4ea; --t-ink: #2b2a1f; --t-muted: #55513f; --t-accent: #4a5d23; --t-on-accent: #fbf8ee; --t-line: #cfc2a8;
+  --t-radius: 12px; --t-font-title: "DM Serif Display", Georgia, serif; --t-font-body: "Karla", system-ui, sans-serif;
+  --t-title-weight: 400; --t-title-spacing: -.01em;
+}
+[data-tema="luxo"] {
+  --t-bg: #12100d; --t-surface: #1c1915; --t-ink: #f2ead9; --t-muted: #b8ad98; --t-accent: #c9a560; --t-on-accent: #1a1408; --t-line: #3a3327;
+  --t-radius: 0px; --t-font-title: "Cormorant Garamond", Georgia, serif; --t-font-body: "Work Sans", system-ui, sans-serif;
+  --t-title-weight: 500; --t-title-spacing: 0em;
+}
+[data-tema="divertido"] {
+  --t-bg: #efe9ff; --t-surface: #ffffff; --t-ink: #21123f; --t-muted: #55447a; --t-accent: #5b2ee0; --t-on-accent: #ffffff; --t-line: #21123f;
+  --t-radius: 28px; --t-font-title: "Bricolage Grotesque", system-ui, sans-serif; --t-font-body: "Nunito", system-ui, sans-serif;
+  --t-title-weight: 800; --t-border: 2px; --t-shadow: 6px 6px 0 #21123f;
+}
+[data-tema="brutal"] {
+  --t-bg: #ffffff; --t-surface: #ffe500; --t-ink: #000000; --t-muted: #333333; --t-accent: #000000; --t-on-accent: #ffe500; --t-line: #000000;
+  --t-radius: 0px; --t-font-title: "Syne", system-ui, sans-serif; --t-font-body: "JetBrains Mono", ui-monospace, monospace;
+  --t-title-weight: 800; --t-border: 3px; --t-shadow: none;
+}

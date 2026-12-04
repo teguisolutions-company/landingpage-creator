@@ -1,0 +1,15 @@
+{
+  "name": "landingpage-creator",
+  "description": "Skill de criação de landing pages para o Claude Code.",
+  "owner": {
+    "name": "Tegui Solutions",
+    "url": "https://github.com/teguisolutions-company"
+  },
+  "plugins": [
+    {
+      "name": "landingpage-creator",
+      "source": "./",
+      "description": "Criador de landing pages para o Claude Code: animações, mockups em código, rolagem vertical ou horizontal."
+    }
+  ]
+}
